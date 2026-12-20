@@ -1,123 +1,185 @@
 # Islands of Intelligence
 
-*Can a civilization fill its own galaxy and still struggle to reach the next one?*
+*Could a civilization fill its home galaxy and still struggle to build a second home?*
 
 [Read the illustrated article](https://renkernel.github.io/fermi-paradox-distributed-ai/islands/) · [Part 1 — Can blueprints outrun starships?](../README.md)
 
-Imagine a trillion identical spacecraft leaving for another galaxy. Each carries a factory capable of building its own descendants. The fleet needs just one working ship at the far end.
+Nine shipments arrive in another galaxy. The mining robots are intact. The power plant starts. The machine tools unfold. But the equipment for making replacement controllers never shows up. Every robot works today. What happens when the last controller fails?
 
-Now imagine the factory controller has a counter that rolls over after 40 million years. Every copy inherits the same bug. A test flight between neighboring stars could succeed a thousand times without revealing it.
+In a model of that expedition, raising cruise speed from 10% to 15% of light speed improved the chance of getting at least one usable shipment through, from **54% to 66%**. Yet the chance of delivering the complete set fell from **50% to 1.5%**. Faster ships spent less time wearing out. They also took more energy to launch, leaving fewer backups for each indispensable machine.
 
-[The first article](https://renkernel.github.io/fermi-paradox-distributed-ai/) explored how quickly a useful blueprint could spread. This one asks what happens when the blueprint carries a flaw. **How many independent chances does a trillion-probe fleet actually buy?**
+![At 10% of light speed, about half the fleets deliver every equipment type. At 15%, fewer than two in a hundred do, even though more fleets deliver something.](delivery.png)
 
-## The gap between repair shops
+*An illustrative crossing with a fixed energy budget. The gold line counts any usable shipment. The green line requires all ten equipment types. Neither line measures an established settlement.*
 
-A 100-light-year hop at 1% of light speed takes 10,000 years. On arrival, a factory could replenish its spare parts and build a new generation. For comparison, [NASA places Andromeda about 2.5 million light-years away](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/). At the same speed a direct crossing takes about 250 million years, or 25,000 of those short flights back to back.
+[Part 1](https://renkernel.github.io/fermi-paradox-distributed-ai/) asked how much faster factories could spread if they shared discoveries at light speed. Here the first factory has yet to be built. The crucial question is **what must travel with the blueprints?**
 
-That is a distance scale for a thought experiment. I hold the endpoints fixed, ignore acceleration, braking and time dilation, and assume no intermediate resupply. The model clock is distance divided by cruise speed. Success means one functioning arrival. Establishing an industrial base would be a further hurdle.
+## The first factory has to build its suppliers
 
-I gave each probe an average of one potentially disabling fault per million years, with a 90% chance of fixing each fault. Those are invented engineering assumptions. They put the experiment in a useful regime where a very large fleet might just make the trip. No spacecraft has demonstrated this reliability.
+Imagine working backward from the first replacement controller. It needs a functioning electronics line. The line needs clean materials, precise instruments and power. The refinery and the power plant both use controllers. A library containing every drawing still leaves a circular dependency.
 
-With unlimited repair supplies, one probe has a 99.90% chance of surviving the short hop. Its chance of surviving the long crossing is about **one in 72 billion**. Yet launching a trillion probes produces an average of nearly 14 working arrivals.
+A founding expedition has to break that circle. It can bring a simpler controller it knows how to make locally, enough replacements to last until a better line works, or the tools to build the tools. Each choice changes how much cargo must survive.
 
-Here is the catch. All three fleets below average those same 14 arrivals.
+[Metzger and colleagues](https://arxiv.org/abs/1612.03238) studied how a small lunar industry might acquire manufacturing capabilities in stages. Their idea of **industrial closure** is useful here. A settlement achieves closure when it can replace everything essential to its continued operation from local resources. Making 99.99% of its equipment by mass may be insufficient if the missing fraction is the only sensor that can calibrate its tools.
 
-![For a 250-million-year trip, at least one arrival is almost certain with independent losses, 85.5% likely with 1,000 design families and 0.193% likely with a single shared design.](crossing.png)
+For a concrete test, give the expedition ten equally heavy modules. They cover power, excavation, refining, machine tools, electronics, robotics, computing, metrology, chemical processing and maintenance. This list is a way to count dependencies. Nobody knows the minimum mass or equipment list for an independent machine civilization.
 
-*Each point on a curve is an exact probability under the stated model. Dots mark the Andromeda-distance example. Each fleet contains a trillion probes.*
+Three strategies follow. A complete factory in one ship needs only one survivor, but every duplicate carries the entire factory. Specialized ships can pool surviving cargo, but missing one specialty can stop the whole project. A hybrid might duplicate a small set of essential tools on every ship and specialize the rest. The numerical experiment below tests the specialized fleet. A fair comparison of all three would require different masses, failure rates and shielding for each.
 
-## The average hides two very different futures
+## What crosses the gap?
 
-Suppose a quarter of the fatal hazard comes from problems that kill every copy of a particular design. Each family has its own independent clock for such a failure. The remaining fatal events strike individual ships. The hypothetical timer bug is one way to picture a shared vulnerability. The actual calculation randomizes when the vulnerability strikes.
+[NASA puts Andromeda about 2.5 million light-years away](https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/). Use that distance as a fixed test course. At 1% of light speed it takes 250 million years, roughly 25,000 consecutive 100-light-year trips without a chance to restock. The Milky Way and Andromeda are [gravitationally bound](https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/hubble_law/answer_correct.html). The cosmic expansion calculation comes later.
 
-I kept the risk to any one ship fixed. Only the grouping of losses changes.
+Coasting in a vacuum needs no sustained thrust. Keeping a machine alive is another matter. Here is the illustrative packing list for **one** ship at 1% of light speed.
 
-| Fleet of one trillion | Chance of at least one arrival | Successful campaigns out of 100,000 simulated |
+| Item | Mass | What it covers |
+|---|---:|---|
+| Industrial cargo | 100 tonnes | One specialty, including its startup equipment |
+| Fixed allowance | 20 tonnes | Structure, shielding, power hardware and controls |
+| Repair inventory | 10 tonnes | 100 units of 100 kg each |
+| Cruise energy store | 3.21 tonnes | 10 watts averaged over the voyage |
+| Replacement material | 25 kg | Irrecoverable losses of 0.1 mg per year |
+| **Total** | **133.23 tonnes** | Before any onboard propulsion system or propellant |
+
+The energy store assumes 24.6 trillion joules of usable electricity per kilogram, an optimistic fission-scale accounting value. At one watt that comes to about 321 kg over 250 million years. At a kilowatt it comes to 321 tonnes. The calculation ignores fuel decay, conversion equipment aging and heat rejection. It does not establish that a reactor can run or restart that long.
+
+A ship that draws 100 kW for one day every 10,000 years and nothing in between averages just 27 milliwatts. Its ideal store falls to about nine kilograms. That saving depends on a timer that survives the entire trip, a reliable cold start and a hull that can tolerate damage while the repair shop sleeps. The model varies power independently of fault rate, which gives hibernation the benefit of the doubt.
+
+## Why the faster fleet can lose
+
+Give the whole campaign **10²³ joules** for acceleration and braking, separate from the cruise supply. Charge twice the relativistic kinetic energy of the loaded ship, once to accelerate it and once to stop it. This is an idealized external energy budget. There is no onboard rocket equation, beam loss or demonstrated braking mechanism here. At 0.1c a single tonne carries about 126 TWh of kinetic energy before braking.
+
+Each shipment faces two hazards. Time in flight brings equipment faults. Higher speed makes impacts more destructive. [Hoang and colleagues](https://arxiv.org/abs/1608.05284) modeled gas and dust damage in interstellar space. Their study does not tell us the probability of destroying a heavy probe in intergalactic space. I therefore vary that risk explicitly.
+
+| Cruise speed | Copies per specialty | Any usable shipment | All ten specialties |
+|---|---:|---:|---:|
+| 3% of light speed | 942 | 12.46% | 0.41% |
+| 5% | 340 | 28.70% | 28.18% |
+| 10% | 84 | 53.69% | 49.92% |
+| 15% | 37 | 66.24% | 1.48% |
+| 20% | 20 | 56.65% | Below 0.001% |
+
+At 15% of light speed, a single missing cargo type is enough to explain a failed mission. Consider a much smaller example with one ship per specialty and independent arrival probabilities of 90%. The chance of receiving all ten is 0.9 raised to the tenth power, or **34.9%**. Two copies of each lift that to **90.4%**. Each specialist can be backed up, but each backup competes for launch energy.
+
+I searched 296 speeds from 0.5% to 30% of light speed. For each case the table reports the grid point that maximizes the chance of a complete usable kit within the startup deadline.
+
+| One change to the reference case | Best tested speed | Chance of complete kit |
+|---|---:|---:|
+| Reference assumptions | 9.8% of light speed | 50.06% |
+| One tenth the impact exposure | 20.8% | 72.60% |
+| Ten times the impact exposure | 3.9% | 0.20% |
+| Ten times the energy budget | 16.3% | 67.99% |
+| Ten times the industrial cargo per ship | 6.8% | 0.29% |
+| 1 kW average cruise load | 9.2% | 45.88% |
+
+**There is no universal optimum here.** The 9.8% result belongs to a particular packing list, budget and invented hazard curve. Even the small steps in the chart reflect the decision to buy whole sets of ten ships. A civilization trying to maximize settled volume by a deadline could make a different choice.
+
+## What if they send a trillion?
+
+Remove the energy limit and let each ship carry a complete factory. This is the original reliability experiment, preserved as a separate comparison. It uses 250 million years of exposure, unlimited repairs, no additional impact term and one working arrival as its goal.
+
+Assume one potentially disabling fault per million years and a 90% chance of repairing each fault. One ship has about one chance in 72 billion of surviving. A trillion ships produce an average of almost 14 arrivals. How often does the fleet deliver at least one?
+
+![A trillion probes have nearly certain success under independent losses, an 85.5% chance with 1,000 designs and a 0.193% chance with one shared design.](crossing.png)
+
+| Fleet architecture | At least one arrival | Successful campaigns in 100,000 trials |
 |---|---:|---:|
 | All losses independent | 99.9999% | 99,999 |
-| One design, 25% shared fatal hazard | 0.193% | 210 |
+| One design | 0.193% | 210 |
 | 10 independent designs | 1.91% | 1,907 |
 | 100 independent designs | 17.57% | 17,525 |
 | 1,000 independent designs | 85.50% | 85,689 |
 | One million independent designs | 99.9999% | 100,000 |
 
-*The probability column comes from the formula below. The last column is a separate random draw for each scenario. Every row after the first uses the same 25% shared fraction and equal-sized families.*
+*The middle column is calculated exactly within the model. In every row except the first, a quarter of the fatal hazard is shared within each design family. Each ship keeps the same individual survival probability.*
 
-With one shared design, most campaigns lose everything. In the rare campaign that escapes the common failure, roughly **7,200** ships arrive on average. With independent losses, the arrivals are spread across almost every campaign. Counting expected arrivals alone misses the distinction that matters to a civilization trying to establish its first outpost.
+Imagine a clock counter that overflows after millions of years. Every copy of the controller carries the same defect. Almost every single-design campaign loses everything. On the rare occasions the family escapes its common failure, roughly 7,200 ships arrive on average. That is how all six fleets can average the same 14 arrivals and have such different odds of success.
 
-Even a smaller shared component matters here. Moving just 5% of fatal hazard into the common clock drops the single-design fleet's success probability to 28.65%. The long journey gives a rare defect plenty of time to surface.
+Design diversity helps only where the underlying risks are independent. Different processors may share a compiler or a calibration procedure. Conversely, a light-speed warning from home could reach a later fleet in time to patch a defect. That is one way the network in Part 1 could change the answer.
 
-Design independence is a demanding assumption. Two factories can have different processors and still depend on the same compiler, material, repair procedure or astronomical data. A fleet-wide dependency can defeat diversification. Conversely, a warning transmitted at light speed might let later probes patch a defect before it strikes. That possibility connects the two articles and is absent from these numbers.
+![At 200 available repairs, independent fleets have a 49.5% chance of an arrival. Shared design failures limit the value of extra repairs.](repairs.png)
 
-## How far can redundancy carry a fleet?
+Limiting each ship to 200 repairs lowers independent fleet success to **49.47%**. Raising the allowance to 225 brings it back to **99.92%**. In the single-design case both budgets give about 0.193%. A warehouse full of spare controllers is little help if every controller has the same bug.
 
-Start with unlimited supplies and independent losses. For a per-probe fatal rate h and trip time t, survival is exp(−ht). With N probes the chance of any arrival is 1 − [1 − exp(−ht)]<sup>N</sup>.
+## The clock keeps running after arrival
 
-For a large fleet, the trip duration that gives a 50% chance of success is approximately **ln(N / ln 2) / h**. At a fatal rate of 0.1 per million years, multiplying the fleet by ten buys about 23 million more years of travel. At 0.01c, that is about 230,000 additional light-years.
+A survivor can spend its last spare part on landing. The delivery model therefore protects 20 of the 100 repair units on every ship for use after arrival. Suppose each specialty consumes one imported unit every 500 years while local production comes online. The settlement has **10,000 years** to close its supply chain.
 
-| Probes launched | Chance of crossing 2.5 million light-years |
+If the last essential production line takes 20,000 years, every campaign fails that deadline under this rule. Giving each ship 40 reserved units and 80 transit units adds two tonnes. That restores the best modeled chance to **49.83%**. The sharp cutoff comes directly from the inventory rule. Real consumption would vary, and pooling spare inventory from duplicate arrivals might extend the deadline. This model gives no credit for pooling.
+
+After closure, growth could be remarkably fast. Turning 1,000 tonnes of productive equipment into a billion tonnes takes 20 doublings. At 1,000 years per doubling, that is 20,000 years. Gathering 10²³ joules at a net surplus of one gigawatt takes another 3.17 million years if done sequentially. At one terawatt the same energy takes about 3,170 years. Production and energy collection could overlap.
+
+Three clocks now matter. How long before the first factory can repair itself? How long before it can manufacture a fleet? How long before it can afford to send it? Treating the entire settlement delay as a fixed fraction of flight time hides all three.
+
+## How far could intelligence have spread by today?
+
+The universe is about 13.8 billion years old. The useful clock for an expanding civilization starts with its **first launch**. Star formation, suitable planets, evolution, intelligence and construction of the first industrial base all come first. We have no measured date for the earliest such launch elsewhere.
+
+For this separate calculation, imagine successful hops averaging five million light-years and a fresh fleet departing after each stop. A 10%-of-light-speed ship takes 50 million years per hop in the local approximation. Wait another 500 million years and the front averages only 0.91% of light speed. Doubling the ship's speed to 20% raises the front to just 0.95%.
+
+![With five billion years of expansion at ten percent cruise speed, the model radius drops from 605 million light-years without settlement delays to 55 million with 500 million years at each stop.](reach.png)
+
+*The delays are sensitivity tests. The manufacturing example above does not predict a 500-million-year wait. The chart treats the average speed as continuous and assumes every settlement succeeds.*
+
+Hold cruise speed at 10% of light speed and allow 100 million years per settlement. The front then averages one thirtieth of light speed. In an expanding universe its approximate radius today depends on the launch date.
+
+| First launch | Present radius |
 |---|---:|
-| One million | 0.00139% |
-| One billion | 1.38% |
-| One trillion | 99.9999% |
+| 500 million years ago | 17 million light-years |
+| 1 billion years ago | 35 million light-years |
+| 5 billion years ago | 202 million light-years |
+| 9.3 billion years ago | 468 million light-years |
 
-A thousandfold increase can make all the difference near the threshold. Double the journey to 500 million years and even the trillion-probe fleet falls to about **one chance in 5.2 billion**. With no repairs at all, the original 250-million-year trip succeeds with probability only 2.67 × 10<sup>−97</sup> for the entire independent fleet.
+A different question is how far a civilization **starting today** could ever get. With constant dark energy and a sustained front speed of one thirtieth of light speed, the limiting radius is about **556 million light-years**, measured at today's scale. Light itself has about 16.7 billion light-years of future reach in this model. Gravity dominates inside bound systems. There is no abrupt cosmic wall at the edge of every galaxy group.
 
-A single shared design changes the scaling. Whatever the fleet size, its probability of success cannot exceed the probability that the design itself survives. At the assumed 25% shared fraction, the 50% range falls from about **2.80 million light-years to 277,000**. With 1,000 independent families it climbs back to 2.75 million. These are reliability thresholds for one campaign, not boundaries in space.
+The radii are idealized distances, not counts of occupied galaxies. The calculation replaces many stops with a smooth average, which is especially rough for a handful of hops. It ignores failed routes, the uneven distribution of galaxies and the possibility of bypassing a slow settlement. The single-crossing probabilities above cannot simply be multiplied into these radii.
 
-## When the repair shop runs dry
+## What this means for the Fermi paradox
 
-A machine able to replace a failed part still needs feedstock, working tools and energy. I imposed a simple inventory limit. Each successful repair consumes one unit. A further fault after the supply runs out ends the flight.
+The strongest version of the islands hypothesis would say that civilizations cannot escape their home galaxies. These calculations do not establish that. They show how a civilization could become very good at short hops, where the next repair shop is nearby, yet struggle to start a second industrial system across a long gap.
 
-![With independent failures the chance of an arrival rises through 49.5% at 200 repairs. With one common design the curve stays below 0.2%.](repairs.png)
+There are credible ways around the difficulty. A civilization could send a simpler universal workshop, establish intermediate depots, diversify its designs, improve dormant storage or launch new expeditions after learning what went wrong. A pioneer could also send information home before its settlement fails. Even a 0.193% chance per attempt gives roughly even odds after 359 genuinely independent attempts.
 
-*The curves vary the number of repairs each probe can perform. Fleet size, flight duration and the probability of fixing each fault stay fixed.*
-
-With independent losses and a budget of 200 repairs, success falls to **49.47%**. Raising that budget to 225 brings it up to **99.92%**. With a single shared design, both budgets yield about **0.193%**. Extra spares help only if the fleet has a way around its dominant failure.
-
-There is also an escape route through better engineering. At 99% repair success instead of 90%, the single-design fleet with unlimited supplies reaches **53.53%** success. So does shortening the trip tenfold at the original repair rate. In this model both changes reduce cumulative fatal exposure by the same factor. Real propulsion may introduce new risks that break that equivalence.
+The question I would ask about an apparently empty sky is how often an expedition can **build the next launch site**. A successful crossing could leave a transmitter. A successful settlement could leave descendants. The difference matters when extrapolating from one flight to the history of the universe.
 
 ## What previous work already covers
 
-[Armstrong and Sandberg (2013), section 3.3](https://doi.org/10.1016/j.actaastro.2013.04.002), explicitly estimated how many redundant probes would compensate for collision losses on intergalactic journeys. [Hein and colleagues (2020)](https://arxiv.org/abs/2005.04100) examined the burden of automated replacement and repair on crewed world ships. [Loisel (2026)](https://doi.org/10.59332/jbis-079-10-0390) argues that cold, dormant machinery could suppress several degradation mechanisms over a 10,000-year interstellar trip. A constant hazard is only one possible model of aging.
+[Armstrong and Sandberg](https://doi.org/10.1016/j.actaastro.2013.04.002) considered intergalactic redundancy against impacts. [Hein and colleagues](https://arxiv.org/abs/2005.04100) examined automated maintenance on world ships. [Loisel](https://doi.org/10.59332/jbis-079-10-0390) considered protection through cold storage. [Carroll-Nellenback and colleagues](https://arxiv.org/abs/1902.04450) modeled settlement fronts in a moving galaxy. [Kipping's 2026 preprint](https://arxiv.org/abs/2606.04044) explored emergence and propagation on cosmological scales.
 
-At a much larger scale, [Kipping's 2026 preprint](https://arxiv.org/abs/2606.04044) studies cosmic spread as a function of emergence rate, propagation speed and start time. The experiment here asks what might limit an assumed propagation speed on a single long crossing.
-
-The narrower contribution is a reproducible comparison of finite repair supplies and shared failures at matched individual reliability. The probability methods are standard. I found no exact match for this comparison in the work reviewed, and make no claim of priority.
-
-## Does this resolve the Fermi paradox?
-
-It gives the islands hypothesis a condition to meet. A civilization could spread across its own galaxy yet struggle with the next gap if its machines depend on frequent resupply or share persistent defects. A civilization that builds genuinely independent machines, finds intermediate stops or repairs almost every fault could escape.
-
-One failed fleet would settle very little. For example, if every new campaign gets a fresh independent chance of 0.193%, about **359 campaigns** give roughly even odds of at least one success. Reusing the same doomed controller each time would invalidate that calculation. The crucial unknown is how often a civilization can eliminate the dependencies its last attempt exposed.
-
-This model does not estimate how often intelligence emerges, whether a civilization would launch such fleets, or how visible a successful settlement would be. It cannot establish that we are first in the Milky Way. It does identify an engineering question that a short test flight cannot answer. **Which failures survive every redesign?**
+The comparison here asks how the preferred cruise speed changes when a working industrial kit is the minimum useful delivery. It draws on established ideas about redundancy and industrial closure. I make no claim of priority.
 
 ## Reproduce the experiment
 
-From the repository's `islands` directory, use Python 3.12 in a fresh virtual environment.
+Use Python 3.12 in a fresh virtual environment. Run the following from the repository's `islands` directory.
 
 ```sh
 python -m pip install -r requirements.txt
 python fleet.py
 python verify.py
 python figures.py
+python bootstrap.py
+python check_bootstrap.py
+python plot_bootstrap.py
 ```
 
-[Campaign data](campaigns.csv) · [50% ranges](ranges.csv) · [Model](fleet.py) · [Checks](verify.py) · [Charts](figures.py)
+[Mission grid](missions.csv) · [Cosmic reach](reach.csv) · [Delivery model](bootstrap.py) · [Checks](check_bootstrap.py) · [New charts](plot_bootstrap.py)
 
-The sweep covers 2,048 parameter combinations, including equivalent controls, with 100,000 simulated campaigns each. Durations are 0.01, 25, 250 and 500 million years. The [range table](ranges.csv) varies the fault rate from 0.1 to 10 per million years. With unlimited spares, multiplying that rate by ten divides the 50% range by ten.
+[Original campaigns](campaigns.csv) · [50% ranges](ranges.csv) · [Fleet model](fleet.py) · [Original checks](verify.py) · [Original charts](figures.py)
 
-### Calculation and checks
+### Reliability and delivery equations
 
-Let λ be the fault rate, q the probability of repair, K the repair budget, f the fraction of fatal hazard shared within a design, and G the number of equally sized independent families. Time t is in millions of years. Put H = λt(1 − q).
+Time t is in millions of years. Let λ be the fault rate, q the repair probability, K the transit repair allowance and f the fraction of fatal hazard shared by a family. With H = λt(1 − q), the family escapes shared loss with probability A = exp(−fH). Conditional individual survival is B = exp[−(1 − f)H] × Pr(X ≤ K), where X is Poisson with mean λtq. Unlimited supplies make the last factor one.
 
-- The probability that a family avoids a common loss is **A = exp(−fH)**.
-- Conditional on that, an individual probe survives with probability **B = exp[−(1 − f)H] × Pr(X ≤ K)**, where X is Poisson with mean λtq. With unlimited supplies the last factor is one. This follows by separating a Poisson stream into repairable and fatal events.
-- One ship's survival is **AB**, independent of f. The chance of any arrival is **1 − {1 − A[1 − (1 − B)<sup>N/G</sup>]}<sup>G</sup>**.
+For G independent families and N complete probes, the chance of any arrival is **1 − {1 − A[1 − (1 − B)<sup>N/G</sup>]}<sup>G</sup>**. The original simulation used binomial counts for 100,000 campaigns in each of 2,048 cases. A separate check simulated fault and repair events on small fleets.
 
-The simulator samples the number of surviving families, then the number of surviving ships in those families using binomial draws. This counts a trillion trials efficiently. It does not simulate a trillion trajectories. The simulation and formula share the same survival factors. A separate check samples faults and repairs directly for 12-ship fleets, with 80,000 campaigns in each of four cases. Closed forms handle outcomes too rare for the simulation to resolve.
+The specialized campaign uses a shared platform across ten cargo types. It sets λ = 1, q = 0.9, f = 0.25 and K = 80 in the reference case. For speed β in units of c, γ = 1/√(1 − β²) and t = 2.5/(βγ) in ship time. Multiply B by exp[−k(β/0.1)²] to obtain b, including independent impact losses. The reference k = 1 means one expected lethal impact per ship along this route at 0.1c. The square law is a sensitivity assumption. It is not an empirical distribution of dust strikes.
 
-Every design gets the same repair probability and inventory. Repairs take no time. Losses outside a family are independent. Neither building more ships nor developing new designs incurs a cost here. The results compare reliability at fixed fleet size, not equal spending.
+With loaded mass m in kilograms, a ship costs 2(γ − 1)mc² joules. Divide the fleet budget by ten times that cost and round down to get n copies per type. The probability of any eligible arrival is A[1 − (1 − b)<sup>10n</sup>]. A complete set requires **A[1 − (1 − b)<sup>n</sup>]<sup>10</sup>**. Both assume perfect rendezvous. The startup ceiling additionally applies the inventory deadline. A usable shipment must retain its full reserve. The CSV includes the base-10 logarithm of the kit probability because extremely small values can round to zero.
+
+The grid contains 2,960 cases. At six speeds, a separate finite Poisson sum and 200,000 simulated fleets per speed check the calculated probabilities. These tests address numerical consistency. They do not validate the physical assumptions.
+
+### Cosmic distances
+
+Use a flat matter-plus-cosmological-constant model with [Planck parameters](https://arxiv.org/abs/1807.06209) H₀ = 67.4 km/s/Mpc and Ωₘ = 0.315. Ignore radiation over the modeled interval. For local hop distance d, cruise speed v and delay T, use effective speed u = d/(d/v + T). Integrate u/a(t) from launch to today for the present comoving radius, with scale factor a = 1 today. Integrate from today to the infinite future for the separate horizon. The checks repeat the past calculation in redshift coordinates.
 
 *Independent computational essay by renkernel. AI tools assisted with research, writing, implementation and testing. This work has not been peer reviewed.*

@@ -54,17 +54,6 @@ def draw():
     fig.text(.055,.045,'At least one arrival is enough. Extra parts cannot fix failures shared by an entire design.',color=muted,fontsize=14)
     fig.savefig(HERE/'repairs.png',dpi=160)
     plt.close(fig)
-    fig=panel('Islands of Intelligence','Could a trillion self-repairing probes cross the gap between galaxies?')
-    for i,(g,f,label,c) in enumerate([(1,0,'Independent losses',teal),(1000,.25,'1,000 designs',blue),(1,.25,'One shared design',gold)]):
-        v=success(250,FLEET,g,.9,None,f)
-        h=.61-.165*i
-        fig.text(.055,h,label,fontsize=20)
-        fig.text(.94,h,format(v,['.4%','.1%','.3%'][i]),ha='right',color=c,fontsize=23,weight='bold')
-        for width,col in [(1,'#274059'),(v,c)]:
-            fig.add_artist(plt.Rectangle((.055,h-.062),.885*width,.028,facecolor=col))
-    fig.text(.055,.08,'Modeled chance of at least one arrival  /  250 million years  /  90% repair success',color=muted,fontsize=16)
-    fig.savefig(HERE/'preview.png')
-    plt.close(fig)
 
 if __name__ == '__main__':
     draw()
