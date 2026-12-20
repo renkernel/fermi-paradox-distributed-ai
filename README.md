@@ -4,6 +4,8 @@
 
 [Read the illustrated article](https://renkernel.github.io/fermi-paradox-distributed-ai/) · [Citation](CITATION.cff) · December 19, 2026 · renkernel
 
+**Continue with [Part 2 · Islands of Intelligence](https://renkernel.github.io/fermi-paradox-distributed-ai/islands/)** — [Simulation and data](islands/)
+
 How quickly could self-replicating spacecraft (von Neumann probes) explore nearby star systems if each new settlement could share its discoveries? This Python simulation compares seven strategies for interstellar expansion.
 
 A starship leaves for a system 100 light-years away at 1% of light speed. Halfway through the trip, a lab back home invents a better engine. If the lab broadcasts the plans immediately, the plans can reach the destination **4,900 years before the ship**. A repeated signal could still be there for the crewless factory to pick up when it arrives.

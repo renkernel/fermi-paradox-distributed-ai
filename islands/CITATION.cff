@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this essay when using its model or data."
+title: "Islands of Intelligence: The Intergalactic Barrier and the Fermi Paradox"
+authors:
+  - name: renkernel
+date-released: 2026-12-19
+repository-code: "https://github.com/renkernel/fermi-paradox-distributed-ai"
+url: "https://renkernel.github.io/fermi-paradox-distributed-ai/islands/"
+abstract: "Can a trillion self-repairing probes reach another galaxy? Simulations compare independent failures, shared design flaws and finite repair supplies."
