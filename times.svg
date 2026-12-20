@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 508" width="936" height="508">
+<rect width="100%" height="100%" rx="16" fill="#0b1b2c"/>
+<g font-family="Arial, sans-serif" fill="#edf5ff">
+<text x="32" y="45" font-size="26" fill="#edf5ff" text-anchor="start">Years to reach 90% of destinations</text>
+<text x="32" y="79" font-size="18" fill="#b2c5de" text-anchor="start">Median across 100 layouts  /  thin lines span the 5th to 95th percentiles</text>
+<text x="32" y="140" font-size="20" fill="#edf5ff" text-anchor="start">Fixed designs</text>
+<rect x="250" y="123" width="514.92" height="20" rx="3" fill="#ffbf75"/>
+<path d="M763.43 133 H766.21 M763.43 127v12 M766.21 127v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="140" font-size="20" fill="#edf5ff" text-anchor="end">160,913</text>
+<text x="32" y="194" font-size="20" fill="#edf5ff" text-anchor="start">Home lab only</text>
+<rect x="250" y="177" width="417.82" height="20" rx="3" fill="#87aada"/>
+<path d="M580.60 187 H760.12 M580.60 181v12 M760.12 181v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="194" font-size="20" fill="#edf5ff" text-anchor="end">130,567</text>
+<text x="32" y="248" font-size="20" fill="#edf5ff" text-anchor="start">Inherited designs</text>
+<rect x="250" y="231" width="485.91" height="20" rx="3" fill="#87aada"/>
+<path d="M690.55 241 H755.56 M690.55 235v12 M755.56 235v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="248" font-size="20" fill="#edf5ff" text-anchor="end">151,846</text>
+<text x="32" y="302" font-size="20" fill="#edf5ff" text-anchor="start">Slow couriers</text>
+<rect x="250" y="285" width="479.33" height="20" rx="3" fill="#87aada"/>
+<path d="M713.36 295 H736.69 M713.36 289v12 M736.69 289v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="302" font-size="20" fill="#edf5ff" text-anchor="end">149,791</text>
+<text x="32" y="356" font-size="20" fill="#edf5ff" text-anchor="start">Via home</text>
+<rect x="250" y="339" width="248.37" height="20" rx="3" fill="#87aada"/>
+<path d="M476.90 349 H517.12 M476.90 343v12 M517.12 343v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="356" font-size="20" fill="#edf5ff" text-anchor="end">77,615</text>
+<text x="32" y="410" font-size="20" fill="#edf5ff" text-anchor="start">Direct sharing</text>
+<rect x="250" y="393" width="247.79" height="20" rx="3" fill="#52e1c3"/>
+<path d="M476.59 403 H517.09 M476.59 397v12 M517.09 397v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="410" font-size="20" fill="#edf5ff" text-anchor="end">77,433</text>
+<text x="32" y="464" font-size="20" fill="#edf5ff" text-anchor="start">All upgrades at start</text>
+<rect x="250" y="447" width="178.33" height="20" rx="3" fill="#87aada"/>
+<path d="M427.93 457 H428.80 M427.93 451v12 M428.80 451v12" stroke="#fff" stroke-width="2"/>
+<text x="898" y="464" font-size="20" fill="#edf5ff" text-anchor="end">55,728</text></g></svg>
