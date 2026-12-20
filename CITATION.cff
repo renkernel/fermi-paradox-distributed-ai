@@ -3,10 +3,10 @@ message: "Please cite the article or the simulation code when using this work."
 title: "The Fermi Paradox and Self-Replicating AI: Can Blueprints Outrun Starships?"
 authors:
   - name: renkernel
-date-released: 2026-12-19
+date-released: 2026-12-20
 repository-code: "https://github.com/renkernel/fermi-paradox-distributed-ai"
 url: "https://renkernel.github.io/fermi-paradox-distributed-ai/"
-abstract: "Can sharing blueprints at light speed help self-replicating probes spread faster? Compare seven strategies across 100 simulated networks with Python code and data."
+abstract: "Can an AI factory afford a faster engine? Simulations of self-replicating probes explore energy, reliability and the time to reach 90% of the Milky Way disk."
 keywords:
   - Fermi paradox
   - von Neumann probes
